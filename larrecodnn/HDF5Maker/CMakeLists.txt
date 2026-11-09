@@ -9,6 +9,18 @@ cet_build_plugin(HDF5Maker art::EDAnalyzer
                  HDF5::HDF5
 )
 
+cet_build_plugin(WaveformMaker art::EDAnalyzer
+                 LIBRARIES PRIVATE
+                 art::Framework_Principal
+                 art::Framework_Services_Registry
+                 larcore::Geometry_Geometry_service
+                 larcorealg::Geometry
+                 lardataobj::RecoBase
+                 lardataobj::Simulation
+                 ${HEP_HPC_HDF5}
+                 HDF5::HDF5
+)
+
 install_headers()
 install_fhicl()
 install_source()

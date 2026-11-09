@@ -1,0 +1,11 @@
+BEGIN_PROLOG
+waveformmaker:
+{
+  module_type:      "larrecodnn/HDF5Maker/WaveformMaker"
+  HitLabels:        [ "hitfd", "gaushit" ]
+  WireLabels:       [ "tpcrawdecoder:gauss", "tpcrawdecoder:dnnsp" ]
+  SimChannelLabel:  "tpcrawdecoder:simpleSC"
+  WriteChannelMap:  false
+  OutputName:       "waveforms"
+}
+END_PROLOG
