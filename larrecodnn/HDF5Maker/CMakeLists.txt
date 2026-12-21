@@ -7,6 +7,7 @@ cet_build_plugin(HDF5Maker art::EDAnalyzer
                  larrecodnn_HDF5Maker_Tables
                  ${HEP_HPC_HDF5}
                  HDF5::HDF5
+                 messagefacility::MF_MessageLogger
 )
 
 install_headers()
