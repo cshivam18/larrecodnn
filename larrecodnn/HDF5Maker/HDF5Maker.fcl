@@ -10,7 +10,7 @@ hdf5maker:
   OutputName:       "hdf5maker"
 
   # Per-table switches. A table is also skipped if any input label it
-  # needs is missing or set to "".
+  # needs is set to "".
   WriteChargeHits:  true
   WriteOpHits:      false
   WriteFlashes:     false
