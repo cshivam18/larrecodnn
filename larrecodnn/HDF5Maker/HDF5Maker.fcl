@@ -8,5 +8,16 @@ hdf5maker:
   FlashLabel:       "opflash"
   SpacepointLabel:  "spsolve"
   OutputName:       "hdf5maker"
+
+  # Per-table switches. A table is also skipped if any input label it
+  # needs is missing or set to "".
+  WriteChargeHits:  true
+  WriteOpHits:      false
+  WriteFlashes:     false
+  WriteSpacepoints: true
+  WriteNeutrinos:   true
+  WriteEDeps:       true
+  WriteParticles:   true
+  WriteLDeps:       false
 }
 END_PROLOG
