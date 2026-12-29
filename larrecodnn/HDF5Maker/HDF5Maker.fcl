@@ -11,13 +11,15 @@ hdf5maker:
 
   # Per-table switches. A table is also skipped if any input label it
   # needs is set to "".
-  WriteChargeHits:  true
-  WriteOpHits:      false
-  WriteFlashes:     false
-  WriteSpacepoints: true
-  WriteNeutrinos:   true
-  WriteEDeps:       true
-  WriteParticles:   true
-  WriteLDeps:       false
+  Tables: {
+    ChargeHits:  true
+    OpHits:      false
+    Flashes:     false
+    Spacepoints: true
+    Neutrinos:   true
+    EDeps:       true
+    Particles:   true
+    LDeps:       true
+  }
 }
 END_PROLOG

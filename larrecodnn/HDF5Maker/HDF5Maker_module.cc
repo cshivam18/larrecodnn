@@ -44,6 +44,11 @@ namespace nugraph {
     void CloseHDF5File();
 
   private:
+    /// Check whether a table should be written, and print a message if it is skipped
+    bool UseTable(fhicl::ParameterSet const& tables,
+                  std::string const& name,
+                  bool has_labels) const;
+
     std::vector<std::unique_ptr<ITable>> fTables; ///< Tables to write to HDF5
     hep_hpc::hdf5::File fFile;                    ///< output HDF5 file
 
@@ -61,26 +66,37 @@ namespace nugraph {
     std::string const& flash_label = p.get<std::string>("FlashLabel");
     std::string const& sp_label = p.get<std::string>("SpacepointLabel");
 
-    // a table is written only if it is enabled and its input labels are non-empty
+    fhicl::ParameterSet const& tables = p.get<fhicl::ParameterSet>("Tables");
+
     fTables.push_back(std::make_unique<EventTable>());
-    if (p.get<bool>("WriteChargeHits") && !charge_hit_label.empty())
+    if (UseTable(tables, "ChargeHits", !charge_hit_label.empty()))
       fTables.push_back(std::make_unique<ChargeHitTable>(charge_hit_label));
-    if (p.get<bool>("WriteOpHits") && !op_hit_label.empty() && !flash_label.empty())
+    if (UseTable(tables, "OpHits", !op_hit_label.empty() && !flash_label.empty()))
       fTables.push_back(std::make_unique<OpHitTable>(op_hit_label, flash_label));
-    if (p.get<bool>("WriteFlashes") && !flash_label.empty())
+    if (UseTable(tables, "Flashes", !flash_label.empty()))
       fTables.push_back(std::make_unique<FlashTable>(flash_label));
-    if (p.get<bool>("WriteSpacepoints") && !sp_label.empty())
+    if (UseTable(tables, "Spacepoints", !sp_label.empty()))
       fTables.push_back(std::make_unique<SpacepointTable>(sp_label));
-    if (p.get<bool>("WriteNeutrinos") && !nu_label.empty())
+    if (UseTable(tables, "Neutrinos", !nu_label.empty()))
       fTables.push_back(std::make_unique<NeutrinoTable>(nu_label));
-    if (p.get<bool>("WriteEDeps") && !charge_hit_label.empty())
+    if (UseTable(tables, "EDeps", !charge_hit_label.empty()))
       fTables.push_back(std::make_unique<EDepTable>(charge_hit_label));
-    if (p.get<bool>("WriteParticles") && !charge_hit_label.empty())
+    if (UseTable(tables, "Particles", !charge_hit_label.empty()))
       fTables.push_back(std::make_unique<ParticleTable>(charge_hit_label));
-    if (p.get<bool>("WriteLDeps") && !op_hit_label.empty())
+    if (UseTable(tables, "LDeps", !op_hit_label.empty()))
       fTables.push_back(std::make_unique<LDepTable>(op_hit_label));
 
   } // HDF5Maker constructor
+
+  //-----------------------------------------------------------------------------
+  bool HDF5Maker::UseTable(fhicl::ParameterSet const& tables,
+                           std::string const& name,
+                           bool has_labels) const
+  {
+    if (tables.get<bool>(name) && has_labels) return true;
+    std::cout << "HDF5Maker: " << name << " table is skipped" << std::endl;
+    return false;
+  } // function HDF5Maker::UseTable
 
   //-----------------------------------------------------------------------------
   void HDF5Maker::beginSubRun(art::SubRun const& sr)
