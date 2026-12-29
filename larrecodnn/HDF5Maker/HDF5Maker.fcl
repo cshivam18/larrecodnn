@@ -19,7 +19,7 @@ hdf5maker:
     Neutrinos:   true
     EDeps:       true
     Particles:   true
-    LDeps:       true
+    LDeps:       false
   }
 }
 END_PROLOG
